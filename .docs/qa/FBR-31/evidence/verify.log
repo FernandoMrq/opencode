@@ -1,0 +1,120 @@
+# FBR-31 QA verification transcript
+# cwd = repo root; commands are repo-relative, no absolute paths recorded
+# captured 2026-11-10 by QA 4 (deepseek-v4.1-flash)
+
+## S1 start state: clean tree (captured BEFORE QA created this evidence folder)
+$ git status --porcelain --untracked-files=all
+(empty output: no modified, staged or untracked paths)
+exit=0
+
+## S1 head commit contents
+$ git show --stat --oneline HEAD
+d5b1cad2c docs(plans): add harness file tools and background shell plans
+ plans/2026-06-02-harness-file-tools.md      | 247 ++++++++++++++++++++++++++++
+ plans/2026-06-15-background-shell-review.md | 183 +++++++++++++++++++++
+ 2 files changed, 430 insertions(+)
+exit=0
+
+## S1 previous commit contents
+$ git show --stat --oneline HEAD~1
+be7fca022 docs: add repository status file
+ .docs/STATUS.md | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+exit=0
+
+## S1 full delivery range (base..HEAD)
+$ git diff --stat 10b6672be..HEAD
+ .docs/STATUS.md                             |  19 +++
+ plans/2026-06-02-harness-file-tools.md      | 247 ++++++++++++++++++++++++++++
+ plans/2026-06-15-background-shell-review.md | 183 +++++++++++++++++++++
+ 3 files changed, 449 insertions(+)
+exit=0
+
+## S1 files in range (A/M/D)
+$ git diff --name-status 10b6672be..HEAD
+A	.docs/STATUS.md
+A	plans/2026-06-02-harness-file-tools.md
+A	plans/2026-06-15-background-shell-review.md
+exit=0
+
+## S1 deletions in range (must be empty)
+$ git diff --name-status --diff-filter=D 10b6672be..HEAD
+
+exit=0
+
+## S1 nothing pushed: origin/dev still at base
+$ git rev-parse origin/dev
+10b6672be1dae17267e85bffb1c14992a60c19c8
+exit=0
+
+## S1 local ahead of origin/dev
+$ git log --oneline origin/dev..HEAD
+d5b1cad2c docs(plans): add harness file tools and background shell plans
+be7fca022 docs: add repository status file
+exit=0
+
+## S1 branch tracking + ahead count
+$ git branch -vv | Select-String "^\*"
+
+* dev    d5b1cad2c [origin/dev: ahead 2] docs(plans): add harness file tools and background shell plans
+exit=0
+
+## S1 no stash
+$ git stash list
+
+exit=0
+
+## S1 dev reflog (no push/reset/merge/rebase/stash)
+$ git reflog show dev
+d5b1cad2c dev@{0}: commit: docs(plans): add harness file tools and background shell plans
+be7fca022 dev@{1}: commit: docs: add repository status file
+10b6672be dev@{2}: branch: Created from origin/dev
+exit=0
+
+## S2 .gitignore untouched in range
+$ git diff --name-only 10b6672be..HEAD -- .gitignore
+
+exit=0
+
+## S2 no .env present or tracked
+$ git ls-files .env; Test-Path .env
+False
+exit=0
+
+## S2 no credential/secret filename in range
+$ git diff --name-only 10b6672be..HEAD | Select-String -Pattern "(^|/)\.env|credential|secret|\.pem$|id_rsa|\.key$"
+
+exit=0
+
+## S2 secret-pattern scan over added files
+$ Select-String -Path .docs\STATUS.md,plans\2026-06-02-harness-file-tools.md,plans\2026-06-15-background-shell-review.md -Pattern "sk-[A-Za-z0-9]|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|xox[baprs]-|-----BEGIN [A-Z ]*PRIVATE KEY|(?i)(api[_-]?key|secret|password|passwd|Bearer\s+[A-Za-z0-9\._\-]{16,})\s*[:=]"
+
+exit=0
+
+## S3 per-file line counts
+$ foreach ($f in @(".docs\STATUS.md","plans\2026-06-02-harness-file-tools.md","plans\2026-06-15-background-shell-review.md")) { "$f : $((Get-Content $f).Count) lines" }
+.docs\STATUS.md : 19 lines
+plans\2026-06-02-harness-file-tools.md : 247 lines
+plans\2026-06-15-background-shell-review.md : 183 lines
+exit=0
+
+## S4 verify field in STATUS.md
+$ Select-String -Path .docs\STATUS.md -Pattern "^verify:"
+
+.docs\STATUS.md:6:verify: ""
+exit=0
+
+## S4 root test script
+$ if (Test-Path package.json) { (Get-Content package.json -Raw | ConvertFrom-Json).scripts.test }
+echo 'do not run tests from root' && exit 1
+exit=0
+
+## S4 AGENTS.md verify section
+$ Select-String -Path AGENTS.md -Pattern "verif" -CaseSensitive:$false
+
+exit=0
+
+## S1 tree state AFTER QA wrote this evidence folder (only the QA folder is untracked)
+$ git status --porcelain --untracked-files=all
+?? .docs/qa/FBR-31/evidence/verify.log
+exit=0
