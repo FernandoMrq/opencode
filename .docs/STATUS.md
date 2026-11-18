@@ -1,7 +1,7 @@
 ---
 state: pausado
 next_step: "Gateway runs the remote cleanup: push dev, then delete the 627 mirror branches (626 upstream mirrors and production), keeping dev and the 13 branches not merged into dev"
-blocker: "Owner must confirm whether the 13 fork-only and divergent branches stay, since none is merged into dev and the answer 'Espelho + 13 mesclados' conflicts with the card rule."
+blocker: "Remote writes are outside the dev role, so the Gateway must run the push of dev and the batched deletions."
 updated: 2026-11-18
 verify: ""
 owner_repo: ""
