@@ -1,8 +1,8 @@
 ---
 state: pausado
-next_step: "Gateway runs the remote cleanup: push dev, then delete the 627 mirror branches (626 upstream mirrors and production), keeping dev and the 13 branches not merged into dev"
-blocker: "Remote writes are outside the dev role, so the Gateway must run the push of dev and the batched deletions."
-updated: 2026-11-18
+next_step: "QA/PO review of FBR-117: remote cleanup executed on 2026-12-15 (dev pushed to origin and private; 627 eligible branches deleted from origin with per-batch proof; 13 fork-only branches kept pending; 0 archive tags required)"
+blocker: ""
+updated: 2026-12-15
 verify: ""
 owner_repo: ""
 ---
