@@ -4,7 +4,7 @@
 - Data da execução: 2026-12-15 (UTC)
 - Executor: dev, sob a exceção pontual ao `STANDARDS.md` §5/§11 autorizada pelo dono em 2026-11-21 ([FBR-239], `ed5e0a02`: **"Autorizo um dev (exceção ao §5)"**), restrita ao FBR-117.
 - Escopo: decisões do dono de 2026-11-17 ([FBR-185]) — apagar os 626 branches comprovados como espelhos (mesmo nome e SHA do upstream) e `production` pela regra de ancestralidade do `dev`; dos 13 branches só do fork, manter os não mesclados em `dev` e reportar como pendentes; `master` local preservado.
-- Repositório: `/home/fernando/@me/opencode` (operação in-place no branch `dev`, sem branch `factory/*`).
+- Repositório: raiz do repo `opencode` (operação in-place no branch `dev`, sem branch `factory/*`).
 - Remotes:
   - `origin` = `https://github.com/FernandoMrq/opencode.git` (fork público). O `pushurl` local permanece `DISABLED-public-fork-never-push` (configuração não alterada); o push desta execução usou URL HTTPS explícita com credencial do `gh`, sob a exceção acima. SSH para `github.com` não autentica neste runtime Linux (`Permission denied (publickey)`).
   - `private` = `https://github.com/FernandoMrq/opencode-local.git` (espelho privado do dono; já tinha só `dev` + tag `archive/master`).
